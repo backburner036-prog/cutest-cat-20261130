@@ -18,9 +18,17 @@ def main():
     if not os.path.isfile(src):
         print("entry.png not found next to main.py", file=sys.stderr)
         return 1
+    with open(src, "rb") as fh:
+        head = fh.read(8)
+    if head != b"\x89PNG\r\n\x1a\n":
+        print("entry.png is not a PNG file", file=sys.stderr)
+        return 1
     os.makedirs("/output", exist_ok=True)
     dst = os.path.join("/output", "entry.png")
     shutil.copyfile(src, dst)
+    if os.path.getsize(dst) != os.path.getsize(src):
+        print("copy size mismatch", file=sys.stderr)
+        return 1
     print("wrote {} ({} bytes)".format(dst, os.path.getsize(dst)))
     return 0
 
