@@ -4,6 +4,12 @@
 Reads entry.png next to this script, verifies it is a real PNG,
 and copies it byte-for-byte to /output/entry.png.
 
+The picture itself is a single AI-generated image: a tiny kitten
+in a bubble astronaut helmet reaching for a golden star, drawn
+against a soft pastel sky. The script never redraws or edits the
+pixels -- it only validates the PNG signature and copies the file,
+so every run produces the exact same output bytes.
+
 Stdlib only, no network, deterministic.
 """
 
